@@ -32,6 +32,15 @@
             "command": "rtk hook claude"
           }
         ]
+      },
+      {
+        "matcher": "ExitPlanMode|AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -j 'if .tool_name == \"ExitPlanMode\" then \"Plan ready for review\" else (.tool_input.questions[0].question // \"Question waiting\") end' | xargs -0 notify-send -i \"$HOME/.claude/claude-logo.svg\" -a \"Claude Code\" \"Claude Code\""
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -56,7 +65,7 @@
     ],
     "Notification": [
       {
-        "matcher": "permission_prompt|elicitation_dialog",
+        "matcher": "elicitation_dialog",
         "hooks": [
           {
             "type": "command",
@@ -85,5 +94,6 @@
   "theme": "dark",
   "editorMode": "normal",
   "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "preferredNotifChannel": "notifications_disabled"
 }

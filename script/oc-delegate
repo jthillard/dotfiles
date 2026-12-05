@@ -68,7 +68,7 @@ EOF
 printf '#!/bin/sh\necho "blocked: sudo is not allowed." >&2\nexit 1\n' >"$tmp/bin/sudo"
 chmod +x "$tmp/bin/"*
 
-OC_REAL_PATH=$PATH PATH="$tmp/bin:$PATH" timeout 600 \
+OC_NO_NOTIFY=1 OC_REAL_PATH=$PATH PATH="$tmp/bin:$PATH" timeout 600 \
 	opencode run --standalone --agent "$agent" --auto --archived --title claude-delegate \
 	--format json -m "$model" "$task" >"$tmp/events" 2>"$tmp/err"
 status=$?
