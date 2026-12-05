@@ -84,3 +84,11 @@ Custom ergol layout in xkb format.
 The hooks need `rtk`, `codegraph`, `notify-send` and `jq`.
 `mcp-servers.json` holds my user-level MCP servers (codegraph). `install.sh` merges it into `~/.claude.json` rather than copying that file, because `~/.claude.json` also contains account info, caches and per-project state.
 Credentials, history, memory and other runtime state are not tracked. The machine-specific `autoMode` block is left out of `settings.json`; Claude Code regenerates it after `install.sh` overwrites the file.
+
+### Delegating to opencode
+
+To save Claude tokens, Claude can hand mechanical work to a free opencode model (`opencode/big-pickle` by default) through `script/oc-delegate`. The `delegate` skill in `.claude/skills/` tells Claude when to delegate and requires it to review the `git diff` afterwards.
+The wrapper prints only the model's final answer and `git status --short`. It uses the hidden `delegate` agent defined in `.config/opencode/opencode.jsonc`, which denies access outside the working directory.
+opencode 2.4.4 ignores per-command bash permission patterns, so the wrapper blocks history-changing git commands, recursive `rm` and `sudo` with PATH shims, and runs opencode `--standalone` so the shims take effect. `.config/opencode/` mirrors `~/.config/opencode` except `service.json`, which holds the local server password.
+opencode loads the claude.ai skills synced into `~/.claude/skills`. `opencode.jsonc` denies the ones that are restricted in Claude's `skillOverrides`, plus `delegate`. Keep the two lists in sync.
+rtk also runs in opencode: `plugins/rtk.ts` (installed by `rtk init`) rewrites shell commands through `rtk hook opencode`, and `opencode.jsonc` loads `~/.claude/RTK.md` as instructions, as Claude Code does.

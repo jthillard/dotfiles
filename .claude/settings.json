@@ -4,6 +4,7 @@
   },
   "permissions": {
     "allow": [
+      "Bash(~/script/oc-delegate:*)",
       "mcp__codegraph__*"
     ]
   },

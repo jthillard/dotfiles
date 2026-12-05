@@ -1,0 +1,69 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Same rtk guidance Claude Code gets via CLAUDE.md -> @RTK.md
+  "instructions": ["~/.claude/RTK.md"],
+  // Skills synced from claude.ai (read from ~/.claude/skills) that are
+  // restricted in Claude Code's skillOverrides, plus `delegate` so the
+  // delegate never hands work to itself.
+  "permissions": [
+    { "action": "skill", "resource": "xlsx", "effect": "deny" },
+    { "action": "skill", "resource": "pptx", "effect": "deny" },
+    { "action": "skill", "resource": "docx", "effect": "deny" },
+    { "action": "skill", "resource": "docs", "effect": "deny" },
+    { "action": "skill", "resource": "skill-creator", "effect": "deny" },
+    { "action": "skill", "resource": "morning", "effect": "deny" },
+    { "action": "skill", "resource": "google-workspace", "effect": "deny" },
+    { "action": "skill", "resource": "import-memory", "effect": "deny" },
+    { "action": "skill", "resource": "built-in-browser", "effect": "deny" },
+    { "action": "skill", "resource": "computer-use", "effect": "deny" },
+    { "action": "skill", "resource": "deep-research", "effect": "deny" },
+    { "action": "skill", "resource": "delegate", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      "codegraph": {
+        "type": "local",
+        "command": [
+          "codegraph",
+          "serve",
+          "--mcp"
+        ],
+        "disabled": false,
+        "codemode": false
+      }
+    },
+  },
+  // Used by ~/script/oc-delegate when Claude Code hands work off.
+  // `--auto` approves everything not denied here. Per-command bash patterns
+  // are NOT enforced by opencode 2.4.4, so oc-delegate blocks dangerous
+  // git/rm/sudo calls with PATH shims instead.
+  "agent": {
+    "delegate": {
+      "description": "Headless worker for tasks delegated by Claude Code",
+      "mode": "primary",
+      "hidden": true,
+      "model": "opencode/big-pickle",
+      "permission": {
+        "external_directory": "deny",
+        "question": "deny"
+      }
+    }
+  },
+  "provider": {
+    "openai": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/openai/v1"
+      }
+    },
+    "anthropic": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/anthropic/v1"
+      }
+    },
+    "opencode-go": {
+      "options": {
+        "baseURL": "http://127.0.0.1:8787/w/opencode/compat/opencode-go/v1"
+      }
+    }
+  }
+}

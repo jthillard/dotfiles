@@ -1,0 +1,92 @@
+#!/bin/sh
+# Hand a task to a cheap opencode model and print only its final answer.
+# Used by Claude Code (skill: delegate) to save tokens.
+#
+# usage: oc-delegate [-m provider/model] [-r] "<task>"
+#   -m  model (default: opencode/big-pickle)
+#   -r  read-only: use opencode's `plan` agent (no edits)
+#
+# Guardrails: opencode 2.4.4 ignores per-command bash permission patterns, so
+# git history-changing commands, recursive rm and sudo are blocked with PATH
+# shims. opencode runs --standalone so its shell inherits that PATH.
+
+model=opencode/big-pickle
+agent=delegate
+while getopts "m:r" opt; do
+	case $opt in
+	m) model=$OPTARG ;;
+	r) agent=plan ;;
+	*) echo "usage: oc-delegate [-m model] [-r] \"<task>\"" >&2; exit 2 ;;
+	esac
+done
+shift $((OPTIND - 1))
+[ $# -gt 0 ] || { echo "oc-delegate: missing task" >&2; exit 2; }
+
+task="$*
+
+Work only inside the current directory. Do not commit, push, or discard changes.
+Be concise. End with a short summary of what you changed (files) and anything you could not do."
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+mkdir "$tmp/bin"
+
+cat >"$tmp/bin/git" <<'EOF'
+#!/bin/sh
+real=$(PATH=$OC_REAL_PATH; command -v git)
+sub= skip=
+for a; do
+	if [ -n "$skip" ]; then skip=; continue; fi
+	case $a in
+	--git-dir* | --work-tree*) exec "$real" "$@" ;; # opencode's own snapshots
+	-C | -c | --namespace) skip=1 ;;
+	-*) ;;
+	*) sub=$a; break ;;
+	esac
+done
+case $sub in
+push | commit | reset | checkout | switch | restore | clean | stash | rebase | merge | \
+	cherry-pick | revert | am | filter-branch | filter-repo | update-ref | worktree)
+	echo "blocked: 'git $sub' is reserved for the orchestrator (Claude). Leave it undone and mention it." >&2
+	exit 1 ;;
+esac
+exec "$real" "$@"
+EOF
+
+cat >"$tmp/bin/rm" <<'EOF'
+#!/bin/sh
+for a; do
+	case $a in
+	--recursive | -[!-]*[rR]* | -[rR]*)
+		echo "blocked: recursive rm. Delete files one by one or mention it." >&2
+		exit 1 ;;
+	esac
+done
+exec /usr/bin/rm "$@"
+EOF
+
+printf '#!/bin/sh\necho "blocked: sudo is not allowed." >&2\nexit 1\n' >"$tmp/bin/sudo"
+chmod +x "$tmp/bin/"*
+
+OC_REAL_PATH=$PATH PATH="$tmp/bin:$PATH" timeout 600 \
+	opencode run --standalone --agent "$agent" --auto --archived --title claude-delegate \
+	--format json -m "$model" "$task" >"$tmp/events" 2>"$tmp/err"
+status=$?
+
+# Final answer: the text parts of the last message that produced text.
+jq -rs '
+  (map(select(.type == "text")) | last.part.messageID) as $last
+  | (map(select(.type == "text" and .part.messageID == $last) | .part.text) | join("\n")),
+    (map(select(.type == "error")) | .[] | "ERROR: \(.error // . | tostring)")
+' "$tmp/events"
+
+if [ $status -ne 0 ]; then
+	echo "oc-delegate: opencode exited with $status" >&2
+	tail -n 20 "$tmp/err" >&2
+fi
+
+if [ "$agent" = delegate ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+	echo "--- working tree changes:"
+	git status --short
+fi
+exit $status

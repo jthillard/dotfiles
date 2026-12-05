@@ -12,6 +12,7 @@ cp -r .config/helix $CONFIG_PATH
 cp -r .config/alacritty.toml $CONFIG_PATH
 cp -r .config/waybar $CONFIG_PATH
 cp -r .config/rclone $CONFIG_PATH
+cp -r .config/opencode $CONFIG_PATH
 
 # Rclone credentials
 sed -i "s/rclone_client_id/$(cat .env | jq .rclone_client_id -r)/g" $CONFIG_PATH/rclone/rclone.conf
@@ -31,6 +32,7 @@ cp -r script/eco+.sh $HOME/script
 cp -r script/export-esp.sh $HOME/script
 cp -r script/dmenu-run.sh $HOME/script
 cp -r script/ap.sh $HOME/script
+cp -r script/oc-delegate $HOME/script
 
 # AP password
 sed -i "s/%AP_PASSWORD%/$(cat .env | jq .ap_password -r)/g" $HOME/script/ap.sh
@@ -49,6 +51,8 @@ cp -r .dprint.json $HOME
 
 mkdir -p $HOME/.claude
 cp -r .claude/settings.json .claude/CLAUDE.md .claude/RTK.md .claude/claude-logo.svg $HOME/.claude
+mkdir -p $HOME/.claude/skills
+cp -r .claude/skills/delegate $HOME/.claude/skills
 
 # Claude MCP servers (merged into ~/.claude.json, which also holds account state)
 [ -f $HOME/.claude.json ] || echo "{}" > $HOME/.claude.json
