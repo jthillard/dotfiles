@@ -77,3 +77,10 @@ Custom monokai theme and configuration. The runtime dir also contains custom que
 ### Layout
 
 Custom ergol layout in xkb format.
+
+## Claude Code
+
+`.claude/` holds my user-level Claude Code config: `settings.json` (hooks, model, effort, skill overrides, plugins), the global `CLAUDE.md` with `RTK.md`, and the notification icon.
+The hooks need `rtk`, `codegraph`, `notify-send` and `jq`.
+`mcp-servers.json` holds my user-level MCP servers (codegraph). `install.sh` merges it into `~/.claude.json` rather than copying that file, because `~/.claude.json` also contains account info, caches and per-project state.
+Credentials, history, memory and other runtime state are not tracked. The machine-specific `autoMode` block is left out of `settings.json`; Claude Code regenerates it after `install.sh` overwrites the file.

@@ -47,4 +47,11 @@ cp -r .p10k.zsh $HOME
 
 cp -r .dprint.json $HOME
 
+mkdir -p $HOME/.claude
+cp -r .claude/settings.json .claude/CLAUDE.md .claude/RTK.md .claude/claude-logo.svg $HOME/.claude
+
+# Claude MCP servers (merged into ~/.claude.json, which also holds account state)
+[ -f $HOME/.claude.json ] || echo "{}" > $HOME/.claude.json
+sed "s|%HOME%|$HOME|g" .claude/mcp-servers.json | jq -s ".[0].mcpServers = ((.[0].mcpServers // {}) + .[1]) | .[0]" $HOME/.claude.json - > $HOME/.claude.json.tmp && mv $HOME/.claude.json.tmp $HOME/.claude.json
+
 cp -r .ssh $HOME
