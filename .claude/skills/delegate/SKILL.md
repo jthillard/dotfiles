@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Hand bulky, mechanical work to a free opencode model (big-pickle) via ~/script/oc-delegate to save Claude tokens, then review the result. Use when the user says "delegate", "use opencode", "big-pickle", or when a task is large but low-judgement - boilerplate, repetitive edits across many files, tests for an already-specified behaviour, renames/conversions, summarising big logs or unindexed code.
+description: Proactively hand mechanical work to a free opencode model (big-pickle) via ~/script/oc-delegate to save Claude tokens, then review the diff. Use it without being asked whenever a task or plan step is low-judgement and bulky - the same kind of edit across 3+ files, ~100+ lines of boilerplate/scaffolding, tests for already-specified behaviour, renames/format conversions, or reading/summarising large logs or unindexed code. Also when the user says "delegate", "opencode" or "big-pickle".
 ---
 
 # Delegating to opencode
@@ -12,9 +12,11 @@ You stay the orchestrator: you decide, specify, and review. The delegate does th
 - Tests for behaviour you have already specified, docs drafts
 - Read-only: broad search-and-summarise over large or unindexed code, reading long logs
 
+Decide after planning: once the steps are known, delegate the mechanical ones and do the judgement steps yourself, in parallel where the files don't overlap.
+
 ## When not to delegate
 - Design decisions, tricky debugging, security-sensitive code
-- Anything the user is working through with you interactively
+- A step the user is reviewing line by line with you, or one whose design is still undecided
 - Small edits where writing the prompt costs more than doing them
 
 ## How

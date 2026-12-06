@@ -87,7 +87,7 @@ Credentials, history, memory and other runtime state are not tracked. The machin
 
 ### Delegating to opencode
 
-To save Claude tokens, Claude can hand mechanical work to a free opencode model (`opencode/big-pickle` by default) through `script/oc-delegate`. The `delegate` skill in `.claude/skills/` tells Claude when to delegate and requires it to review the `git diff` afterwards.
+To save Claude tokens, Claude can hand mechanical work to a free opencode model (`opencode/big-pickle` by default) through `script/oc-delegate`. The `delegate` skill in `.claude/skills/` tells Claude when to delegate and requires it to review the `git diff` afterwards. Claude delegates without being asked: the global `CLAUDE.md` sets the policy, and a `PostToolUse` hook on `ExitPlanMode` reminds it to delegate the mechanical steps once a plan is approved.
 The wrapper prints only the model's final answer and `git status --short`. It uses the hidden `delegate` agent defined in `.config/opencode/opencode.jsonc`, which denies access outside the working directory.
 opencode 2.4.4 ignores per-command bash permission patterns, so the wrapper blocks history-changing git commands, recursive `rm` and `sudo` with PATH shims, and runs opencode `--standalone` so the shims take effect. `.config/opencode/` mirrors `~/.config/opencode` except `service.json`, which holds the local server password.
 opencode loads the claude.ai skills synced into `~/.claude/skills`. `opencode.jsonc` denies the ones that are restricted in Claude's `skillOverrides`, plus `delegate`. Keep the two lists in sync.

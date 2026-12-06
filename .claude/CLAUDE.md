@@ -1,5 +1,9 @@
 @RTK.md
 
+## Delegation
+
+Tokens are limited. Before carrying out mechanical work yourself (the same edit across several files, boilerplate, tests for specified behaviour, conversions, summarising big logs or unindexed code), use the `delegate` skill to hand it to opencode, then review the diff. Keep design, debugging and security-sensitive work yourself.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
