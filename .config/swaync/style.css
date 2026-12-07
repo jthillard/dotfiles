@@ -1,0 +1,97 @@
+/* swaync theme matched to sway/waybar (Monokai Pro-ish, Cozette, square). */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgb(25, 24, 26);
+  --noti-border-color: #03767f;
+  --noti-bg: 25, 24, 26;
+  --noti-bg-alpha: 0.97;
+  --noti-bg-darker: rgb(34, 33, 35);
+  --noti-bg-hover: rgb(45, 42, 46);
+  --noti-bg-focus: rgba(45, 42, 46, 0.6);
+  --noti-close-bg: transparent;
+  --noti-close-bg-hover: rgb(45, 42, 46);
+  --text-color: rgb(217, 216, 216);
+  --text-color-disabled: rgb(114, 112, 114);
+  --bg-selected: #03767f;
+  --notification-icon-size: 40px;
+  --notification-group-icon-size: 24px;
+  --border: 1px solid var(--noti-border-color);
+  --border-radius: 0px;
+  --notification-shadow: none;
+  --font-size-body: 22px;
+  --font-size-summary: 22px;
+}
+
+* {
+  font-family: "Cozette";
+  text-shadow: none;
+}
+
+/* Left accent bar instead of a heavy box */
+.notification-row .notification-background .notification {
+  border: 1px solid rgb(45, 42, 46);
+  border-left: 3px solid #03767f;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification.low {
+  border-left-color: #727072;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-left-color: #ff6188;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .summary {
+  font-weight: bold;
+  color: #fc9867;
+}
+
+.notification-row .notification-background .notification.critical .notification-default-action .notification-content .summary {
+  color: #ff6188;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  border-radius: 0;
+}
+
+.close-button {
+  border-radius: 0;
+  color: rgb(217, 216, 216);
+}
+
+.close-button:hover {
+  color: #ff6188;
+}
+
+/* Control center */
+.control-center {
+  border-radius: 0;
+  border: none;
+}
+
+.widget-title > button,
+.widget-dnd > switch,
+.widget-dnd > switch slider,
+.notification-action {
+  border-radius: 0;
+}
+
+.widget-dnd > switch:checked {
+  background: #03767f;
+}
+
+/* Cozette is bitmap: pin every panel widget label to its 2x size (22px)
+   instead of the default fractional rem sizes, which render blurry. */
+.widget-title > label,
+.widget-title > button,
+.widget-dnd label,
+.widget-label > label,
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-title,
+.widget-mpris .widget-mpris-player .mpris-overlay .widget-mpris-subtitle,
+.widget-slider label,
+.widget-inhibitors > label,
+.widget-inhibitors > button {
+  font-size: 22px;
+}

@@ -89,6 +89,8 @@ input type:touchpad {
     $bindsym $mod+Shift+KP_add output * dpms on
     $bindsym $mod+Shift+KP_Subtract output * dpms off
     $bindsym $mod+d exec ~/script/dmenu-run.sh -sb "#b4d273" -sf "#2e2e2e" -nb "#2e2e2e" -h 28 -i -fn "Cozette 22"
+    # Toggle the notification panel
+    $bindsym $mod+n exec swaync-client -t -sw
 # Basics:
 #
     # Start a terminal
