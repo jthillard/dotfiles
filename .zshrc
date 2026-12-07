@@ -87,6 +87,7 @@ hx () {
 }
 alias wtyp="typst watch --open zathura $@"
 alias copilot="copilot --model gpt-5-mini"
+alias claude-nsigma='CLAUDE_CODE_OAUTH_TOKEN=$(<~/.config/claude-nsigma-token) claude'
 
 #env
 export XKB_DEFAULT_LAYOUT=fr
