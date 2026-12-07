@@ -97,7 +97,7 @@
 		"on-click": "swaymsg '[class=Spotify]' focus"
 	},
 	"custom/vpn": {
-		"format": " <span fgcolor='#f38d70'> {}</span> <span fgcolor='#d9d8d880' font_weight='bold'>|</span>",
+		"format": " <span fgcolor='#fc9867'> {}</span> <span fgcolor='#d9d8d880' font_weight='bold'>|</span>",
 		"interval": 60,
 		"return-type": "json",
 		"exec": "~/.config/waybar/modules/vpn.sh",

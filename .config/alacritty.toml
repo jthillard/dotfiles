@@ -4,29 +4,29 @@
 background = "#000000"
 bright_foreground = "#ffffff"
 dim_foreground = "#dddddd"
-foreground = '#fff1f3'
+foreground = '#fcfcfa'
 
 # Normal colors
 [colors.normal]
-black = '#2c2525'
-red = '#fd6883'
-green = '#adda78'
-yellow = '#f9cc6c'
-blue = '#f38d70'
-magenta = '#a8a9eb'
-cyan = '#85dacc'
-white = '#fff1f3'
+black = '#2d2a2e'
+red = '#ff6188'
+green = '#a9dc76'
+yellow = '#ffd866'
+blue = '#fc9867'
+magenta = '#ab9df2'
+cyan = '#78dce8'
+white = '#fcfcfa'
 
 # Bright colors
 [colors.bright]
-black = '#72696a'
-red = '#fd6883'
-green = '#adda78'
-yellow = '#f9cc6c'
-blue = '#f38d70'
-magenta = '#a8a9eb'
-cyan = '#85dacc'
-white = '#fff1f3'
+black = '#727072'
+red = '#ff6188'
+green = '#a9dc76'
+yellow = '#ffd866'
+blue = '#fc9867'
+magenta = '#ab9df2'
+cyan = '#78dce8'
+white = '#fcfcfa'
 # [colors.bright]
 # black = "#666666"
 # blue = "#7aa6da"

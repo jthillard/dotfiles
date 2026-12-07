@@ -14,6 +14,7 @@ cp -r .config/waybar $CONFIG_PATH
 cp -r .config/rclone $CONFIG_PATH
 cp -r .config/opencode $CONFIG_PATH
 cp -r .config/swaync $CONFIG_PATH
+cp -r .config/swaynag $CONFIG_PATH
 
 # Rclone credentials
 sed -i "s/rclone_client_id/$(cat .env | jq .rclone_client_id -r)/g" $CONFIG_PATH/rclone/rclone.conf

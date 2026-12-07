@@ -123,8 +123,8 @@ input type:touchpad {
         --image $(find ~/wallpaper/fractal -type f | shuf -n 1) --hide-keyboard-layout \
         --font Cozette --font-size 26 --indicator-radius 65 \
         --key-hl-color a9dc76 \
-        --ring-color 058e99 --ring-clear-color fc9867 --ring-ver-color ab9df2 --ring-wrong-color fd6883 \
-        --inside-color 058e9980 --inside-clear-color fc986780 --inside-ver-color ab9df280 --inside-wrong-color fd688380
+        --ring-color 058e99 --ring-clear-color fc9867 --ring-ver-color ab9df2 --ring-wrong-color ff6188 \
+        --inside-color 058e9980 --inside-clear-color fc986780 --inside-ver-color ab9df280 --inside-wrong-color ff618880
 #
 # Moving around:
 #
@@ -279,9 +279,10 @@ bar swaybar_command waybar
 
 # Basic color configuration using the Base16 variables for windows and borders.
 # Property Name         Border  BG      Text    Indicator Child Border
-client.focused          #058e99 #03767f #FFFFFF #03767f #03767f
-client.focused_inactive #828182 #727072 #FFFFFF #727072 #727072
-client.urgent           #ff7899 #ff6188 #FFFFFF #ff6188 #ff6188
+client.focused          #058e99 #03767f #ffffff #03767f #03767f
+client.focused_inactive #024f55 #01302f #d9d8d8 #01302f #01302f
+client.urgent           #ff7899 #ff6188 #ffffff #ff6188 #ff6188
+client.unfocused        #2d2a2e #19181a #d9d8d8 #2d2a2e #2d2a2e
 
 include /etc/sway/config.d/*
 exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP

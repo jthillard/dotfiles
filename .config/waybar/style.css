@@ -32,7 +32,7 @@ window {
 }
 
 #workspaces button.urgent {
-	color: rgba(238, 46, 36, 1);
+	color: #ff6188;
 }
 
 #mode,
