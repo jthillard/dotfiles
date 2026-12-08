@@ -98,7 +98,11 @@
 		"interval": 60,
 		"tooltip": false,
 		"format": "{free}",
-		"path": "/"
+		"path": "/",
+		"states": {
+			"warning": 85,
+			"critical": 95
+		}
 	},
 	"memory": {
 		"interval": 15,
