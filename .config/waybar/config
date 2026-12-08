@@ -103,6 +103,10 @@
 	"memory": {
 		"interval": 15,
 		"format": "{used:.1f} GiB/{total:.1f} GiB",
+		"states": {
+			"warning": 80,
+			"critical": 95
+		},
 		"tooltip": false,
 		"on-click": "process=$(pidof htop) ; if [[ -z $process ]]; then exec alacritty -T 'Alacritty - htop' -e htop& else swaymsg '[title=\"Alacritty - htop\"]' focus; fi"
 	},
@@ -121,6 +125,7 @@
 		"interval": 10,
 		"format": "T: {temperatureC}°C",
 		"tooltip": false,
+		"warning-threshold": 75,
 		"critical-threshold": 90,
 		"on-click": "process=$(pidof watch sensors) ; if [[ -z $process ]]; then exec alacritty -T 'Alacritty - sensors' -e watch sensors& else swaymsg '[title=\"Alacritty - sensors\"]' focus; fi"
 	},
