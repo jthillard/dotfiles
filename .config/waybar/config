@@ -10,38 +10,28 @@
 		"custom/spotify",
 		"custom/vpn",
 		"network",
-		"custom/separator",
-		"pulseaudio",
-		"bluetooth",
-		"custom/separator",
+		"group/audio",
 		"temperature",
-		"custom/separator#battery",
 		"battery",
-		"custom/separator",
 		"cpu",
-		"custom/separator",
 		"disk",
-		"custom/separator",
 		"memory",
-		"custom/separator",
 		"clock",
 		"tray"
 	],
+	"group/audio": {
+		"orientation": "horizontal",
+		"modules": [
+			"pulseaudio",
+			"bluetooth"
+		]
+	},
 	"sway/mode": {
 		"format": "{}"
 	},
 	"sway/workspaces": {
 		"format": "{name}",
 		"disable-scroll": true
-	},
-	"custom/separator": {
-		"format": "|",
-		"tooltip": false
-	},
-	"custom/separator#battery": {
-		"exec": "if [ -z \"$( ls -A '/sys/class/power_supply' )\" ]; then echo ''; else echo '|'; fi",
-		"interval": "once",
-		"tooltip": false
 	},
 	"clock": {
 		"interval": 5,
@@ -88,7 +78,7 @@
 		"tooltip": false
 	},
 	"custom/spotify": {
-		"format": "{} <span fgcolor='#d9d8d880' font_weight='bold'>|</span>",
+		"format": "{}",
 		"interval": 15,
 		"return-type": "json",
 		"exec": "~/.config/waybar/modules/spotify.sh",
@@ -97,7 +87,7 @@
 		"on-click": "swaymsg '[class=Spotify]' focus"
 	},
 	"custom/vpn": {
-		"format": " <span fgcolor='#fc9867'> {}</span> <span fgcolor='#d9d8d880' font_weight='bold'>|</span>",
+		"format": "\uf023 {}",
 		"interval": 60,
 		"return-type": "json",
 		"exec": "~/.config/waybar/modules/vpn.sh",
