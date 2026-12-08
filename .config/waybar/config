@@ -84,7 +84,7 @@
 		"exec": "~/.config/waybar/modules/spotify.sh",
 		"exec-if": "pgrep spotify",
 		"escape": true,
-		"on-click": "swaymsg '[class=Spotify]' focus"
+		"on-click": "swaymsg '[app_id=spotify]' focus"
 	},
 	"custom/vpn": {
 		"format": "\uf023 {}",
