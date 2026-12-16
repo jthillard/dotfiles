@@ -2,39 +2,54 @@
 
 This repo contains all my configuration files and some utilities to install them.
 
+You just need to know that i really, really love monokai themes
+
+## Installation
+
+- `install.sh` copies every config into `$HOME` and `~/.config`, and the scripts into `~/script`. It overwrites what is already there.
+- `install-complete.sh` runs `install.sh`, then installs the OpenRC services, the Ergol keymap and the minegrub update service (needs `sudo`).
+
+Both need a `.env` file (not tracked) at the repo root, in JSON:
+
+```json
+{
+  "rclone_client_id": "...",
+  "rclone_client_secret": "...",
+  "rclone_token": "...",
+  "ap_password": "..."
+}
+```
+
+### Artix
+
 `artix.sh` and `artix-chrooted.sh` are bash scripts to simplify artix installation (after creating partition).
-They require an ROOT partition label (and an ESP one if you are on UEFI) and then execute some generics commands.
-This program is limited (no other partition for HOME for example) and created for my specific usage (fr keyboard, Paris UTC time, en_US language),
-but it's a small and cool bootstraping if you are french (adding your user to sudoers, installing grub, configuring locale...).
+They require a ROOT partition label (and an ESP one if you are on UEFI) and then execute some generic commands.
+This program is limited (no other partition for HOME for example) and created for my specific usage (fr keyboard, Paris time, en_US language),
+but it's a small and cool bootstrapping if you are french (adding your user to sudoers, installing grub, configuring locale...).
 To use them, copy the two files on another drive mounted during the installation. After creating your partitions, you can just launch `artix.sh`,
 it will automatically mount the ROOT disk, install linux and chroot on it to do some basic configuration.
 
-`install.py` allow you to install my configuration by selecting what you want, and remove other config files/lines.
-IT MIGHT INTRODUCE SOME ISSUES (ex: an alias which point to a not installed package), so check if everything is ok after installation.
-
-You just need to know that i really, really love monokai themes
-
 ## zsh
 
-I use [powerlevel10k](https://github.com/romkatv/powerlevel10k) to configure my zsh.
-There is also a lot of custom keybindings and aliases in `.zshrc` file.
+I use [powerlevel10k](https://github.com/romkatv/powerlevel10k) to configure my zsh, with zsh-helix-mode, zsh-syntax-highlighting and zsh-autosuggestions (all vendored in `.zsh/`).
+There is also a lot of custom keybindings and aliases in `.zshrc` file. History search goes through atuin, and `cd` through zoxide (`.config/.zoxide`).
 
 ### .zprofile
 
-This file is used to launch some programms at login like audio servers.
+This file is used to launch some programs at login (dbus, ssh-agent, OpenRC user services).
 
 ## Script
 
-This directory include some usefull scripts used mainly in sway, for luminosity, init and exit, or for battery economy mode.
+This directory includes some useful scripts used mainly in sway: luminosity, init and exit, wallpaper cycling, battery economy mode (`eco.sh`, `eco+.sh`), a wifi access point (`ap.sh`), VPNs, and `oc-delegate` (see below).
 
 ## Services
 
-This directory store some openrc services I use for mounting google drive, starting my asus numpad driver and unblocking rfkill.
-`install-services.sh` automatically copy them inside openrc services and activate them.
+This directory stores some OpenRC services I use: mounting google drive with rclone, unblocking rfkill, and updating the minegrub theme.
+`install-complete.sh` copies them into `/etc/init.d` and enables them.
 
 ## Wallpapers
 
-Just some minecraft and ghibli wallpapers
+Just some minecraft, ghibli and fractal wallpapers
 
 ## dprint
 
@@ -42,41 +57,19 @@ Code formatter used in my helix config
 
 ## .config
 
-### alacritty
+- **alacritty**: monokai themed terminal
+- **sway**, **waybar**, **swaync**, **swaynag**: desktop, bar, notifications and dialogs
+- **helix**: custom monokai theme and configuration. The runtime dir also contains custom queries for better syntax highlighting, especially for web languages.
+- **kanata**: multi-layer keyboard on a classical one
+- **atuin**: shell history
+- **gammastep**: blue-light reducer
+- **rclone**: mount google drive as a normal directory (credentials come from `.env`)
+- **zathura**: PDF reader
+- **opencode**: see the Claude Code section
 
-Monokai themed alacritty
+## Layout
 
-### code-flags.conf
-
-Flags needed by electron on wayland
-
-### gammastep
-
-Blue-light reducer
-
-### rclone
-
-Mount google drive as a normal directory (private keys needed)
-
-### zathura
-
-PDFs reader
-
-### waybar
-
-Custom bar for sway
-
-### sway
-
-Sway keybindings and config
-
-### helix
-
-Custom monokai theme and configuration. The runtime dir also contains custom queries for better syntax highlighting, especially for web languages.
-
-### Layout
-
-Custom ergol layout in xkb format.
+Custom ergol layout in xkb format (`ergol.xkb_symbols`), installed by `install-complete.sh` for both X/Wayland and the console.
 
 ## Claude Code
 
