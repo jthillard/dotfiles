@@ -68,7 +68,7 @@ bindkey '\e[1;5A' sudo-previous
 
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$PATH"
+export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$HOME/.cargo/bin:$PATH"
 
 # alias
 alias sway="~/script/init-sway"
@@ -81,7 +81,7 @@ fi
 alias ap="~/script/ap.sh"
 hx () {
 	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Helix - ${$(pwd)##*/}\007"
-	/usr/bin/hx $@
+	command hx "$@"
 	local exit_code=$?
 	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Alacritty\007"
 	return $exit_code
