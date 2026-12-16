@@ -123,7 +123,7 @@ if command -v z > /dev/null 2>&1; then
 fi 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-if [[ $TERM = "alacritty" ]]; then # Load modules only in alacritty, not in TTY
+if [[ $TERM = (alacritty|xterm-256color) ]]; then # Load modules only in alacritty or xterm-256color, not in TTY
 	source ~/.zsh/powerlevel10k/powerlevel10k.zsh-theme
 	[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 fi
