@@ -7,41 +7,45 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# The following lines were added by compinstall
-
+# ---------------------------------------------------------------------------
+# Completion
+# ---------------------------------------------------------------------------
 zstyle ':completion:*' auto-description 'argument: %d'
 zstyle ':completion:*' completer _expand _complete _ignored _correct _approximate
 zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|[._-]=** r:|=**' 'l:|=* r:|=*'
 zstyle ':completion:*' prompt '%e err'
-zstyle :compinstall filename '~/.zshrc'
 
 autoload -Uz compinit
 compinit
 
-# End of lines added by compinstall
-# Lines configured by zsh-newuser-install
+# ---------------------------------------------------------------------------
+# History (atuin keeps the full history, this is only the zsh fallback)
+# ---------------------------------------------------------------------------
 setopt APPEND_HISTORY
 setopt SHARE_HISTORY
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt EXTENDED_HISTORY
 
 HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
 
-setopt HIST_EXPIRE_DUPS_FIRST
-setopt EXTENDED_HISTORY
-
+# ---------------------------------------------------------------------------
+# Keybindings
+# ---------------------------------------------------------------------------
 bindkey -e
 
-bindkey '\e[A' history-search-backward #up arrow
-bindkey '\e[B' history-search-forward  #down arrow
-bindkey '\e[5~' backward-word          #page up
-bindkey '\e[1;5D' backward-word        #Ctrl left
-bindkey '\e[6~' forward-word           #page down
-bindkey '\e[1;5C' forward-word         #ctrl left
-bindkey '\e[H' beginning-of-line       #debut
-bindkey '\e[F' end-of-line             #fin
-bindkey '' backward-delete-word      #ctrl delete
+bindkey '\e[A' history-search-backward # Up
+bindkey '\e[B' history-search-forward  # Down
+bindkey '\e[5~' backward-word          # Page Up
+bindkey '\e[1;5D' backward-word        # Ctrl+Left
+bindkey '\e[6~' forward-word           # Page Down
+bindkey '\e[1;5C' forward-word         # Ctrl+Right
+bindkey '\e[H' beginning-of-line       # Home
+bindkey '\e[F' end-of-line             # End
+bindkey '^H' backward-delete-word      # Ctrl+Backspace
 
+# Toggle "sudo " at the start of the line (F1 or Ctrl+S)
 sudo-at-begin () {
 	if [ "${BUFFER:0:5}" = "sudo " ]; then
 		zle backward-char -n 5
@@ -53,50 +57,33 @@ sudo-at-begin () {
 }
 zle -N sudo-at-begin
 bindkey '\eOP' sudo-at-begin
-bindkey -r ''
-bindkey '' sudo-at-begin
+bindkey -r '^S'
+bindkey '^S' sudo-at-begin
+
+# Previous command with sudo (Ctrl+Up)
 sudo-previous () {
 	zle history-search-backward
 	zle sudo-at-begin
-
 }
 zle -N sudo-previous
 bindkey '\e[1;5A' sudo-previous
 
+# Don't wait for a key sequence after ESC (instant helix mode switch)
+KEYTIMEOUT=1
 
-# End of lines configured by zsh-newuser-install
+# ---------------------------------------------------------------------------
+# PATH and environment
+# ---------------------------------------------------------------------------
+export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$HOME/.cargo/bin:$HOME/.local/bin:$HOME/bin:$PATH:$HOME/installation/flutter/bin"
 
-export PATH="$HOME/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$HOME/.cargo/bin:$PATH"
-
-# alias
-alias sway="~/script/init-sway"
-if command -v eza > /dev/null 2>&1; then
-	alias ls="eza --icons auto"
-fi 
-if command -v bat > /dev/null 2>&1; then
-	alias cat="bat"
-fi
-alias ap="~/script/ap.sh"
-hx () {
-	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Helix - ${$(pwd)##*/}\007"
-	command hx "$@"
-	local exit_code=$?
-	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Alacritty\007"
-	return $exit_code
-}
-alias wtyp="typst watch --open zathura $@"
-alias copilot="copilot --model gpt-5-mini"
-alias claude-nsigma='CLAUDE_CODE_OAUTH_TOKEN=$(<~/.config/claude-nsigma-token) claude'
-
-#env
+export EDITOR=hx
+export HELIX_RUNTIME=~/code/helix/runtime
 export XKB_DEFAULT_LAYOUT=fr
 export PROMPT='%(!.%F{red}.%F{green})[%F{cyan}%5~%(?.. %F{red}%?)%(!.%F{red}.%F{green})]%f%(!.%F{red}#.%F{green}>)%f'
-#wayland
+
+# Wayland
 export MOZ_ENABLE_WAYLAND=1
 export MOZ_DBUS_REMOTE=1
-
 export QT_QPA_PLATFORM="wayland;xcb"
 export QT_QPA_PLATFORM_PLUGIN_PATH=/usr/lib/qt/plugins
 export CLUTTER_BACKEND=wayland
@@ -104,23 +91,39 @@ export SDL_VIDEODRIVER=wayland
 export GTK_THEME=Adwaita:dark
 export QT_STYLE_OVERRIDE=Adwaita-Dark
 export GDK_BACKEND=wayland
-export EDITOR=hx
 
-export HELIX_RUNTIME=~/code/helix/runtime
+# ---------------------------------------------------------------------------
+# Aliases and functions
+# ---------------------------------------------------------------------------
+alias sway="~/script/init-sway"
+alias ap="~/script/ap.sh"
+alias wtyp="typst watch --open zathura"
+alias copilot="copilot --model gpt-5-mini"
+alias claude-nsigma='CLAUDE_CODE_OAUTH_TOKEN=$(<~/.config/claude-nsigma-token) claude'
 
-if [ $HOST = "julien-pc-fixe" ]; then
-	export WLR_NO_HARDWARE_CURSORS=1
+if command -v eza > /dev/null 2>&1; then
+	alias ls="eza --icons auto"
+fi
+if command -v bat > /dev/null 2>&1; then
+	alias cat="bat"
 fi
 
+# Set the alacritty window title while helix runs
+hx () {
+	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Helix - ${$(pwd)##*/}\007"
+	command hx "$@"
+	local exit_code=$?
+	[[ $TERM == "alacritty" ]] && echo -n "\e]2;Alacritty\007"
+	return $exit_code
+}
+
+# ---------------------------------------------------------------------------
+# Plugins and prompt
+# ---------------------------------------------------------------------------
 source ~/.zsh/plugins/zsh-helix-mode/zsh-helix-mode.plugin.zsh
 source ~/.zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 zhm-add-update-region-highlight-hook
 source ~/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-source ~/.config/.zoxide
-if command -v z > /dev/null 2>&1; then
-	alias cd="z"
-fi 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 if [[ $TERM = (alacritty|xterm-256color) ]]; then # Load modules only in alacritty or xterm-256color, not in TTY
@@ -128,12 +131,17 @@ if [[ $TERM = (alacritty|xterm-256color) ]]; then # Load modules only in alacrit
 	[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 fi
 
+# ---------------------------------------------------------------------------
+# Tools
+# ---------------------------------------------------------------------------
+source ~/.config/.zoxide
+if command -v z > /dev/null 2>&1; then
+	alias cd="z"
+fi
+
 if command -v atuin > /dev/null 2>&1; then
 	eval "$(atuin init zsh)"
 fi
-
-# Don't wait for a key sequence after ESC (instant helix mode switch)
-KEYTIMEOUT=1
 
 # Atuin in zsh-helix-mode keymaps (needs both atuin and zsh-helix-mode loaded)
 if (( $+functions[zhm_wrap_widget] && $+widgets[atuin-up-search] )); then
@@ -147,21 +155,27 @@ if (( $+functions[zhm_wrap_widget] && $+widgets[atuin-up-search] )); then
 	unset km
 fi
 
+# ---------------------------------------------------------------------------
+# Machine-specific
+# ---------------------------------------------------------------------------
+if [ $HOST = "julien-pc-fixe" ]; then
+	export WLR_NO_HARDWARE_CURSORS=1
+fi
+
 export JAVA_HOME="/usr/lib/jvm/java-21-openjdk/"
+
+export ANTLR4_TOOLS_ANTLR_VERSION=4.13.2
+export CLASSPATH="/usr/share/java/antlr-4.13.2-complete.jar:$CLASSPATH"
+export ANTLR4=antlr4
 
 # Vivado
 if [ -e /opt/Xilinx/ ]; then
 	source /opt/Xilinx/2025.1/Vivado/settings64.sh
 fi
 
-# Flutter
-export PATH="$PATH:$HOME/installation/flutter/bin"
-
-# Launch sway in the tty1
+# ---------------------------------------------------------------------------
+# Launch sway in the tty1 (keep last so sway inherits the environment above)
+# ---------------------------------------------------------------------------
 if [[ $TTY = "/dev/tty1" ]]; then
 	sway
 fi
-
-export ANTLR4_TOOLS_ANTLR_VERSION=4.13.2
-export CLASSPATH="/usr/share/java/antlr-4.13.2-complete.jar:$CLASSPATH"
-export ANTLR4=antlr4
