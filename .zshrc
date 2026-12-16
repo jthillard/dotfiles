@@ -68,6 +68,7 @@ bindkey '\e[1;5A' sudo-previous
 
 export PATH="$HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$PATH"
 
 # alias
 alias sway="~/script/init-sway"
