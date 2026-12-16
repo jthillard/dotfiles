@@ -336,8 +336,13 @@
   #
   typeset -g POWERLEVEL9K_DIR_CLASSES=()
 
-  # Custom prefix.
-  typeset -g POWERLEVEL9K_DIR_PREFIX='%F{green}['
+  # Custom prefix, with a label for hosts that should be told apart (none elsewhere).
+  local host_label=
+  case $HOST in
+    vps-oracle) host_label='%F{yellow}VPS:%F{green}' ;;
+    *.ensimag.fr) host_label='%F{yellow}IMAG:%F{green}' ;;
+  esac
+  typeset -g POWERLEVEL9K_DIR_PREFIX="%F{green}[$host_label"
   typeset -g POWERLEVEL9K_DIR_PREFIX_FOREGROUND=103
   typeset -g POWERLEVEL9K_DIR_SUFFIX='%F{green}]'
 
