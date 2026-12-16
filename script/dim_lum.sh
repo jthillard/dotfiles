@@ -1,5 +1,5 @@
 #!/bin/sh
-#augmente la luminosité de arg%, 10% si non spécifié
+#diminue la luminosité de arg%, 10% si non spécifié
 #retourne le % de luminosité en fin de commande
 
 backlight_name="$(ls /sys/class/backlight)"

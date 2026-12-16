@@ -1,4 +1,4 @@
-#/bin/sh
+#!/bin/sh
 
 TMP=$(ps a)
 bat >> /tmp/tmp.rmd

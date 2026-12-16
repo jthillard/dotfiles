@@ -8,7 +8,6 @@ echo 0 | sudo tee /sys/devices/system/cpu/cpu5/online
 echo 0 | sudo tee /sys/devices/system/cpu/cpu6/online
 echo 0 | sudo tee /sys/devices/system/cpu/cpu7/online
 
-sudo rc-service custom-asus-numpad stop
 sudo rc-service bluetoothd stop
 sudo rc-service custom-rclone stop
 sudo rc-service connmand stop

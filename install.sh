@@ -1,4 +1,10 @@
 #!/bin/sh
+set -e
+
+if [ ! -f .env ]; then
+  echo 'install.sh: .env is missing (needs rclone_client_id, rclone_client_secret, rclone_token, ap_password)' >&2
+  exit 1
+fi
 
 CONFIG_PATH=$HOME/.config
 
@@ -22,19 +28,7 @@ sed -i "s/rclone_client_secret/$(cat .env | jq .rclone_client_secret -r)/g" $CON
 sed -i "s/rclone_token/$(cat .env | jq .rclone_token -r | sed "s/\//\\\\\//g")/g" $CONFIG_PATH/rclone/rclone.conf
 
 mkdir $HOME/script -p
-cp -r script/init $HOME/script
-cp -r script/init-sway $HOME/script
-cp -r script/exit-sway $HOME/script
-cp -r script/dim_lum.sh $HOME/script
-cp -r script/augment_lum.sh $HOME/script
-cp -r script/getSwayCwd.sh $HOME/script
-cp -r script/wallpapers.sh $HOME/script
-cp -r script/eco.sh $HOME/script
-cp -r script/eco+.sh $HOME/script
-cp -r script/export-esp.sh $HOME/script
-cp -r script/dmenu-run.sh $HOME/script
-cp -r script/ap.sh $HOME/script
-cp -r script/oc-delegate $HOME/script
+cp -r script/* $HOME/script
 
 # AP password
 sed -i "s/%AP_PASSWORD%/$(cat .env | jq .ap_password -r)/g" $HOME/script/ap.sh
@@ -43,13 +37,7 @@ cp -r wallpaper $HOME
 
 mkdir $HOME/.logs -p
 
-cp -r .zsh $HOME
-cp -r .zshrc $HOME
-cp -r .zshenv $HOME
-cp -r .zprofile $HOME
-cp -r .p10k.zsh $HOME
-
-cp -r .dprint.json $HOME
+cp -r .zsh .zshrc .zshenv .zprofile .p10k.zsh .dprint.json $HOME
 
 mkdir -p $HOME/.claude
 cp -r .claude/settings.json .claude/CLAUDE.md .claude/RTK.md .claude/claude-logo.svg $HOME/.claude
