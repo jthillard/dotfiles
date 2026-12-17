@@ -9,7 +9,7 @@ You just need to know that i really, really love monokai themes
 - `install.sh` copies every config into `$HOME` and `~/.config`, and the scripts into `~/script`. It overwrites what is already there.
 - `install-complete.sh` runs `install.sh`, then installs the OpenRC services, the Ergol keymap and the minegrub update service (needs `sudo`).
 
-Both need a `.env` file (not tracked) at the repo root, in JSON:
+Both need a `.env` file (not tracked) at the repo root, in JSON. Start from the template with `cp .env.example .env`:
 
 ```json
 {
