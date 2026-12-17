@@ -6,10 +6,11 @@ You just need to know that i really, really love monokai themes
 
 ## Installation
 
-- `install.sh` copies every config into `$HOME` and `~/.config`, and the scripts into `~/script`. It overwrites what is already there.
+- `install-minimal.sh` copies the shell and editor config (zsh, `.zprofile`, powerlevel10k, helix, atuin, zoxide, dprint), the Claude Code config and the opencode config with `oc-delegate`, for a server, a VPS or termux. It needs `jq` but no `.env` and no desktop. `.zshrc` skips zoxide when it is not installed, and sets `HELIX_RUNTIME` only when `~/code/helix/runtime` exists. `.zprofile` skips `fastfetch` when it is not installed.
+- `install.sh` runs `install-minimal.sh`, then copies the desktop configs and the scripts into `~/script`.
 - `install-complete.sh` runs `install.sh`, then installs the OpenRC services, the Ergol keymap and the minegrub update service (needs `sudo`).
 
-Both need a `.env` file (not tracked) at the repo root, in JSON. Start from the template with `cp .env.example .env`:
+They all overwrite what is already there, and must be run from the repo root. `install.sh` and `install-complete.sh` need a `.env` file (not tracked) at the repo root, in JSON. Start from the template with `cp .env.example .env`:
 
 ```json
 {
