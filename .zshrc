@@ -77,7 +77,7 @@ KEYTIMEOUT=1
 export PATH="$HOME/.atuin/bin:$HOME/.opencode/bin:$HOME/.cargo/bin:$HOME/.local/bin:$HOME/bin:$PATH:$HOME/installation/flutter/bin"
 
 export EDITOR=hx
-export HELIX_RUNTIME=~/code/helix/runtime
+[ -d ~/code/helix/runtime ] && export HELIX_RUNTIME=~/code/helix/runtime
 export XKB_DEFAULT_LAYOUT=fr
 export PROMPT='%(!.%F{red}.%F{green})[%F{cyan}%5~%(?.. %F{red}%?)%(!.%F{red}.%F{green})]%f%(!.%F{red}#.%F{green}>)%f'
 
@@ -134,8 +134,8 @@ fi
 # ---------------------------------------------------------------------------
 # Tools
 # ---------------------------------------------------------------------------
-source ~/.config/.zoxide
-if command -v z > /dev/null 2>&1; then
+if command -v zoxide > /dev/null 2>&1; then
+	source ~/.config/.zoxide
 	alias cd="z"
 fi
 
